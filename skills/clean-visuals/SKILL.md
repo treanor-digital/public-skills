@@ -49,11 +49,13 @@ Separate groups with space and alignment before adding boxes. Use a tint or bord
 Make slides look designed, not typed:
 
 - Set a clear size jump between the title, the key number or phrase, and the body. If everything is close in size, nothing leads.
-- Keep the title to two lines and the opening slide's title to about 12 words. The detail goes under it.
+- Keep slide titles to two lines and under 25 words (opening slide about 12 words). Every number in a title must appear on the slide itself. The detail goes under it.
 - Aim for about 60 words of body text beside a chart, and about 90 on a slide with no chart. Cut anything the title or chart already says.
+- Sidebars and callout boxes must add new meaning (a constraint, a decision gate, or an implication). They never repeat, sum, or subtract numbers the chart already shows.
+- When a slide shows suggested owners or dates, label them once in the column header (such as "Proposed date") or a clean slide footnote instead of repeating `(suggested)` in every cell.
 - Show quantities as a picture before reaching for a table or paragraph. A bar split into its parts reads faster than a sentence full of percentages.
 - Keep tables to about five rows and short phrases. Move the reasoning out or split the slide.
-- Use the accent on what the reader should notice, such as the verdict, the key number, or the deciding bar, not only in the charts.
+- Use the accent only on what the title concludes about (gap, threshold, verdict, or deciding bar), not as decoration.
 - Fill the slide with intent. Enlarge the exhibit or the type before leaving the bottom third empty.
 
 These limits cut words, not substance. If content does not fit, cut words or split the page. Never shrink type below the minimums or drop a number, caveat, source, or ask. Avoid a last page that is mostly empty by tightening or rebalancing.
@@ -63,6 +65,7 @@ Skip gradients, stock icons, 3D effects, drop shadows, title underlines, and cen
 ## Step 3: Charts, tables, and numbers
 
 - Put the message in the title and make the data that proves it stand out. Mute the context series.
+- Put a clean unit line directly under the chart title: `metric, unit, period`.
 - Combine charts that share an axis and tell one story. Use two only when each makes its own point.
 - Bars and areas start at zero. A line chart can use a shorter axis if it is clearly labeled. Avoid dual y-axes.
 - Label values and series directly when they fit. Use a legend when direct labels would clutter.
@@ -70,6 +73,14 @@ Skip gradients, stock icons, 3D effects, drop shadows, title underlines, and cen
 - Every exhibit has units, a timeframe, and a source line: `Source: [Publisher], [Title], [period].` Add `Checked [YYYY-MM-DD]` only for outside sources that can change, not for the client's own records. Keep it to one line on a slide, and put the method in the notes or an appendix. Never estimate a missing value.
 - A headline number needs its unit, label, timeframe, and comparison. If there is no real benchmark, write `Benchmark: not provided` on one line.
 - Tables: text left, numbers right with aligned decimals, light row lines, bold only for headers and totals.
+
+Before you pick a table, try a visual swap:
+
+- Dumbbell chart: before and after, or base and stress.
+- Bar-table: comparing 3 to 6 options on a few metrics.
+- Heatmap: many items across several measures.
+- Waterfall chart: a total split into positive and negative parts.
+- Estimate sensitivity backup: a driver table with low and high ranges, plus a tornado chart.
 
 Color: neutral page, dark text, and one main accent. Add a second accent when it carries meaning, such as answered against unanswered, or good against bad. Text needs 4.5:1 contrast, and large text and graphics need 3:1. Never rely on color alone.
 
@@ -80,9 +91,10 @@ The chart picker, type sizes, tested palette, and print CSS are in [references/c
 This step is required. Commands and fallbacks are in [references/qa-and-file-handoff.md](./references/qa-and-file-handoff.md).
 
 1. Export to PDF, turn every page into an image, and open every one. The editor or browser view is not the check.
-2. Look for clipped text, overlaps, collisions with the footer, split charts or rows, stranded headings, a number separated from its unit, weak contrast, and uneven alignment. Then look at the pages side by side at thumbnail size. Does the first glance land on the answer, does each slide have one thing that leads, and does any slide read as a wall of text or a plain table that could be a picture?
+2. Look for clipped text, overlaps, collisions with the footer, shapes off the slide, body text shrunk below 12 pt, split charts or rows, stranded headings, a number separated from its unit, weak contrast, and uneven alignment. Then look at the pages side by side at thumbnail size. Does the first glance land on the answer, does each slide have one thing that leads, and does any slide read as a wall of text or a plain table that could be a picture?
 3. Fix, export again, and look again until a full pass is clean.
-4. Run the mechanical check from this skill's folder. It needs only Python 3 and changes nothing:
+4. Run a mechanical content check: every title number appears on the slide, count words match element count, titles stay under 25 words, calculated figures recompute cleanly and estimates state their basis, and sidebars do not merely repeat, sum, or subtract chart numbers.
+5. Run the mechanical check from this skill's folder. It needs only Python 3 and changes nothing:
 
 ```bash
 python3 scripts/check_deliverable.py report.docx --draft approved-draft.md
@@ -90,7 +102,7 @@ python3 scripts/check_deliverable.py report.docx --draft approved-draft.md
 
 It finds placeholders, broken footnotes, raw research tags, tracking links, missing alt text, and numbers or quotes that differ from the draft. Fix each `FAIL` and judge each `WARN`. It cannot tell whether a claim is true or a page looks good.
 
-5. Confirm the file opens. Use the format skill's validator when there is one.
+6. Confirm the file opens. Use the format skill's validator when there is one.
 
 This skill runs last, so convert footnotes to the output format (never literal `[^1]`), renumber them with the references once, and restate any leftover research tag in plain language.
 
