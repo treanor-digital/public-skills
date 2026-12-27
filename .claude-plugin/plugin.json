@@ -1,7 +1,7 @@
 {
   "name": "treanor-digital-skills",
   "displayName": "Treanor Digital Skills",
-  "description": "Four-skill stack for client-ready deliverables: grounded research, answer-first structure, human prose, and clean visuals.",
+  "description": "Treanor Digital skills for client-ready deliverables plus marketing work: research, writing, visuals, SEO, AI search, tracking, prospecting, conversion, outbound drafts, copy, and analytics.",
   "author": {
     "name": "Treanor Digital",
     "url": "https://github.com/treanor-digital"
@@ -14,6 +14,8 @@
     "writing",
     "slides",
     "reports",
+    "seo",
+    "analytics",
     "skills"
   ]
 }
