@@ -7,6 +7,7 @@ Usage:
   python3 check_deliverable.py FILE --working           working draft: allow research tags
 
 Reads .md, .txt, .html, .docx, and .pptx. Needs only the Python standard library.
+Footnote pairing is checked for Markdown and HTML (not .docx/.pptx).
 FAIL lines are defects. WARN lines need a person or agent to judge them.
 Exit code: 0 no FAIL lines, 1 at least one FAIL line, 2 the file could not be read.
 
@@ -23,14 +24,14 @@ from pathlib import Path
 from xml.etree import ElementTree
 
 MAX_PART_BYTES = 50_000_000
-TAGS = ["not found after searching", "access-limited", "conflicting sources",
-        "not checked", "self-reported"]
+STRICT_TAGS = ["not found after searching", "access-limited", "conflicting sources"]
+SOFT_TAGS = ["not checked", "self-reported"]
 PLACEHOLDERS = [
     r"click to add (?:title|subtitle|text)", r"\blorem\b", r"\bipsum\b", r"\bTODO\b",
     r"\[insert\b", r"\{\{[^{}\n]+\}\}", r"\[(?:company|date|client|name)\]", r"\bxxx\b",
 ]
 BLOCK_TAGS = {"p", "div", "li", "tr", "td", "th", "br", "h1", "h2", "h3", "h4", "h5",
-              "h6", "section", "table", "figcaption", "blockquote", "title"}
+              "h6", "section", "table", "figcaption", "blockquote", "title", "text", "tspan"}
 
 
 class Doc:
@@ -41,25 +42,47 @@ class Doc:
         self.missing_alt = []
         self.ref_links = set()
         self.ref_ids = set()
+        self.code_ranges = []
 
 
 class HTMLText(HTMLParser):
     def __init__(self, doc):
         super().__init__(convert_charrefs=True)
         self.doc, self.parts, self.skip, self.in_ref = doc, [], 0, False
+        self.length = 0
+        self.code_starts = []
+        self.svg_stack = []
+        self.in_svg_title = False
+
+    def _emit(self, text):
+        self.parts.append(text)
+        self.length += len(text)
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
         if tag in ("script", "style"):
             self.skip += 1
+        if tag == "code":
+            self.code_starts.append(self.length)
+        if tag == "svg":
+            decorative = (
+                (a.get("aria-hidden") or "").lower() == "true"
+                or (a.get("role") or "").lower() in ("presentation", "none")
+            )
+            labeled = bool((a.get("aria-label") or "").strip()
+                           or (a.get("aria-labelledby") or "").strip())
+            self.svg_stack.append({"decorative": decorative, "labeled": labeled,
+                                   "id": (a.get("id") or "").strip()})
+        if tag == "title" and self.svg_stack:
+            self.in_svg_title = True
         if tag in BLOCK_TAGS:
-            self.parts.append("\n")
+            self._emit("\n")
         if tag == "img" and "alt" not in a:
             self.doc.missing_alt.append(a.get("src") or "image")
-        if (a.get("id") or "").startswith("ref-"):
+        if re.fullmatch(r"ref-\d+", a.get("id") or ""):
             self.doc.ref_ids.add(a["id"])
         href = a.get("href") or ""
-        if tag == "a" and href.startswith("#ref-"):
+        if tag == "a" and re.fullmatch(r"#ref-\d+", href):
             self.doc.ref_links.add(href[1:])
             self.in_ref = True
         elif href:
@@ -68,14 +91,25 @@ class HTMLText(HTMLParser):
     def handle_endtag(self, tag):
         if tag in ("script", "style"):
             self.skip = max(0, self.skip - 1)
+        if tag == "code" and self.code_starts:
+            self.doc.code_ranges.append((self.code_starts.pop(), self.length))
+        if tag == "title" and self.in_svg_title:
+            self.in_svg_title = False
+        if tag == "svg" and self.svg_stack:
+            info = self.svg_stack.pop()
+            if not info["decorative"] and not info["labeled"]:
+                label = f"svg #{info['id']}" if info["id"] else "inline svg"
+                self.doc.missing_alt.append(label)
         if tag == "a":
             self.in_ref = False
         if tag in BLOCK_TAGS:
-            self.parts.append("\n")
+            self._emit("\n")
 
     def handle_data(self, data):
+        if self.in_svg_title and self.svg_stack and data.strip():
+            self.svg_stack[-1]["labeled"] = True
         if not self.skip and not self.in_ref:
-            self.parts.append(data)
+            self._emit(data)
 
 
 def local(tag):
@@ -91,28 +125,49 @@ def read_part(archive, name):
     return ElementTree.fromstring(data)
 
 
+def _pos_baseline(val):
+    try:
+        return float((val or "0").rstrip("%") or 0) > 0
+    except ValueError:
+        return False
+
+
 def is_reference_mark(run):
     """True for a superscript run that holds only a number."""
     raised = any(
         (local(e.tag) == "vertAlign" and "superscript" in e.attrib.values())
-        or (local(e.tag) == "rPr" and int(e.get("baseline", "0").rstrip("%") or 0) > 0)
+        or (local(e.tag) == "rPr" and _pos_baseline(e.get("baseline")))
         for e in run.iter())
     text = "".join(e.text or "" for e in run.iter() if local(e.tag) == "t")
     return raised and re.fullmatch(r"[\d,\s]+", text) is not None
 
 
-def office_text(root):
+def _iter_para_runs(elem):
+    for child in elem:
+        tag = local(child.tag)
+        if tag == "p":
+            continue
+        if tag == "r":
+            yield child
+        else:
+            yield from _iter_para_runs(child)
+
+
+def office_text(root, include_chart_values=False):
     lines = []
     for para in (e for e in root.iter() if local(e.tag) == "p"):
         out = []
-        for node in para.iter():
-            if local(node.tag) == "r" and not is_reference_mark(node):
+        for node in _iter_para_runs(para):
+            if not is_reference_mark(node):
                 for e in node:
                     if local(e.tag) == "t":
                         out.append(e.text or "")
                     elif local(e.tag) in ("tab", "br"):
                         out.append(" ")
         lines.append("".join(out))
+    if include_chart_values:
+        for val in (e for e in root.iter() if local(e.tag) == "v" and (e.text or "").strip()):
+            lines.append(val.text.strip())
     return "\n".join(lines)
 
 
@@ -157,8 +212,8 @@ def load(path):
         doc.text = "".join(parser.parts)
         return doc
     patterns = {
-        ".docx": r"word/(document|header\d*|footer\d*|footnotes|endnotes)\.xml",
-        ".pptx": r"ppt/(slides/slide|notesSlides/notesSlide)\d+\.xml",
+        ".docx": r"word/(document|header\d*|footer\d*|footnotes|endnotes|charts/chart\d+)\.xml",
+        ".pptx": r"ppt/(slides/slide|notesSlides/notesSlide|charts/chart)\d+\.xml",
     }
     if suffix not in patterns:
         raise ValueError(f"unsupported file type {suffix or '(none)'}")
@@ -171,8 +226,9 @@ def load(path):
         for name in sorted(names, key=lambda n: [int(x) if x.isdigit() else x
                                                  for x in re.split(r"(\d+)", n)]):
             root = read_part(archive, name)
-            chunks.append(office_text(root))
-            if "notesSlides" not in name:
+            is_chart = "/charts/" in name
+            chunks.append(office_text(root, include_chart_values=is_chart))
+            if "notesSlides" not in name and not is_chart:
                 doc.missing_alt += missing_alt(root, name)
         for name in archive.namelist():
             if name.endswith(".rels"):
@@ -197,7 +253,8 @@ def numbers(text):
 
 def quotes(text):
     text = text.translate({0x201C: '"', 0x201D: '"', 0x2018: "'", 0x2019: "'"})
-    found = re.findall(r'"([^"\n]{12,})"', text)
+    unwrapped = re.sub(r"(?<!\n)\n(?!\n|\s*(?:\[\^|[-*+]\s|\d+[.)]\s|#|\||>))", " ", text)
+    found = re.findall(r'"([^"\n]{12,})"', unwrapped)
     return [" ".join(q.split()) for q in found], " ".join(text.split())
 
 
@@ -219,9 +276,13 @@ def check(doc, draft=None, working=False):
     if not working:
         for m in re.finditer(r"\[\d+ URLs?, \d+ origins?\]", text, flags=re.I):
             fails.append(f"raw research tag: {snippet(text, m)}")
-        for tag in TAGS:
+        for tag in STRICT_TAGS:
             for m in re.finditer(rf"(`?)\b{re.escape(tag)}\b(`?)", text, flags=re.I):
-                if m.group(1) and m.group(2):
+                fails.append(f"raw research tag: {snippet(text, m)}")
+        for tag in SOFT_TAGS:
+            for m in re.finditer(rf"(`?)\b{re.escape(tag)}\b(`?)", text, flags=re.I):
+                in_code = any(s <= m.start() and m.end() <= e for s, e in doc.code_ranges)
+                if (m.group(1) and m.group(2)) or in_code:
                     fails.append(f"raw research tag: {snippet(text, m)}")
                 else:
                     warns.append(f"possible research tag: {snippet(text, m)}")

@@ -41,7 +41,7 @@ A clean structure can make a thin case look proven.
 - If the hinge rests on a vendor claim, a single origin, or a gap, scale the ask to match, such as a pilot or a checkpoint.
 - If the evidence does not support a recommendation yet, say what is known, what is missing, and what would settle it.
 - Check the calendar. If a deadline or offer has passed, or the data is months old, say so and adjust the advice.
-- Never invent a figure, owner, program, or benchmark. Replace "significantly" with the real number or cut it.
+- Never invent a figure, person's name, program, or benchmark. Replace "significantly" with the real number or cut it.
 
 ## Step 4: Open in the right order
 
@@ -52,7 +52,7 @@ Headings and slide titles state the takeaway, not the topic. "Blocked crawlers h
 
 ## Step 5: Make it easy to act on
 
-- Give each recommendation a specific action, an owner, a date, and how they will know it is done. If the owner or date is your suggestion, label it in the deliverable, for example `(suggested)`, or flag it as an open decision. Never place a suggested owner or date unlabeled in a client file. If the action is not decided yet, name the missing decision instead of writing "explore" or "consider."
+- Give each recommendation a specific action, an owner, a date, and how they will know it is done. When no owner or date was provided, suggest a role (not a fictional person) and a target date, and label them as suggested inside the deliverable (for example, `(suggested)` or a "Suggested owner" column) as well as in your reply, so a forwarded copy stands alone. Never place a suggested owner or date unlabeled in a client file. If the action is not decided yet, name the missing decision instead of writing "explore" or "consider."
 - Offer real options for the fix, not only the diagnosis.
 - When money is involved, give the reader a way to judge the return, such as a break-even calculation with their own numbers.
 - For proposals, audits, and strategy briefs, answer the two or three hardest objections in a sentence or two each. Include what waiting costs.

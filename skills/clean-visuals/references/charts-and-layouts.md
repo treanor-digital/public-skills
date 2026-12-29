@@ -51,7 +51,15 @@ All five colors stay apart in simulated color blindness. In grayscale only the f
 ## 4. HTML for print
 
 ```css
-@page { size: letter; margin: 0.75in; }
+@page {
+  size: letter;
+  margin: 0.75in;
+  @bottom-right {
+    content: "Page " counter(page) " of " counter(pages);
+    font-size: 8.5pt;
+    color: #475569;
+  }
+}
 @media print {
   * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   figure, .callout, .kpi-row, tr { break-inside: avoid; }
@@ -61,7 +69,7 @@ All five colors stay apart in simulated color blindness. In grayscale only the f
 }
 ```
 
-For an HTML slide deck, use `@page { size: 13.333in 7.5in; margin: 0; }`, give each slide exactly that size with `overflow: hidden` and `break-after: page`, and confirm the PDF page count equals the slide count. Hidden overflow clips without warning, so check the bottom of every slide.
+Drop `@bottom-right` on one- or two-page reports where page numbers are unnecessary. For an HTML slide deck, use `@page { size: 13.333in 7.5in; margin: 0; }`, give each slide exactly that size with `overflow: hidden` and `break-after: page`, and confirm the PDF page count equals the slide count. Hidden overflow clips without warning, so check the bottom of every slide.
 
 - `break-inside: avoid` cannot save a block taller than the page.
 - Put final totals in the last `tbody` row, because `tfoot` repeats on every page.

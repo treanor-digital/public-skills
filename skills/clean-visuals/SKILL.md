@@ -88,7 +88,7 @@ This step is required. Commands and fallbacks are in [references/qa-and-file-han
 python3 scripts/check_deliverable.py report.docx --draft approved-draft.md
 ```
 
-It finds placeholders, broken footnotes, raw research tags, tracking links, missing alt text, and numbers or quotes that differ from the draft. Fix each `FAIL` and judge each `WARN`. It cannot tell whether a claim is true or a page looks good.
+It finds placeholders, broken footnotes (in Markdown and HTML), raw research tags, tracking links, missing alt text, and numbers or quotes that differ from the draft. Fix each `FAIL` and judge each `WARN`. It cannot tell whether a claim is true or a page looks good.
 
 5. Confirm the file opens. Use the format skill's validator when there is one.
 

@@ -15,7 +15,7 @@ A proxy is allowed only when the real measure is unavailable, and the brief must
 
 ## 2. Plain wording for the finished deliverable
 
-The exact tags belong in the Evidence Brief, working drafts, and a spreadsheet's Sources tab. Everywhere else, including the References block, replace them. Never drop the gap or make it sound more certain.
+The exact tags belong in the Evidence Brief, working drafts, and a spreadsheet's Sources tab. Everywhere else, including the References block, replace them. Adapt the phrasing to match the document's voice ("I," "we," or neutral wording such as "No public source was found") and group adjacent gaps cleanly instead of repeating the same sentence. Never drop the gap or make it sound more certain.
 
 | Working tag | Plain wording |
 | --- | --- |
@@ -87,7 +87,9 @@ The reader is an editor or owner deciding what to fix. State each problem once, 
 | 1 | Critical | "[exact line]" | [fact, source, locator] | "[paste-ready wording]" or cut |
 
 ## Needs a source, or cut
-| Draft says | What would settle it |
+| Draft says | Status | What would settle it |
+| --- | --- | --- |
+| "[exact line]" | `not found after searching` / `access-limited` / `conflicting sources` / `not checked` | [source or check needed] |
 
 ## Checks out
 - [claim] ([source])

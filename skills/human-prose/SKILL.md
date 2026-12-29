@@ -36,7 +36,7 @@ Structure gives AI writing away more than any single word.
 
 - Vary sentence and paragraph length. Check this again after editing, because cutting phrases tends to even out the rhythm. Do not add fragments or a punchy last line to fake variety.
 - Cut openers that announce ("Here's what matters," "This section covers"), closers that restate ("Ultimately," "That's the real win"), and "Despite challenges... looking ahead" endings. End on the last real point.
-- Use prose by default. Keep lists for parallel items, and avoid bullets that all start with a bold label. An executive summary, a comparison, or a set of steps can use them.
+- Use prose by default, keeping paragraphs scannable rather than packing three or more findings into one dense block. Keep lists for parallel items, and avoid bullets that all start with a bold label. An executive summary, a comparison, or a set of steps can use a short list.
 - Say each thing once.
 - Use sentence case headings, no emoji, and no rule lines above headings.
 - Avoid em dashes outside quotations, and use colons sparingly.
@@ -64,7 +64,7 @@ After: "The website update changes how local buyers find services."
 
 ## Restate research tags
 
-In a finished deliverable, including its References block, turn working tags into plain language without losing the gap. Leave them alone in an Evidence Brief, a working draft, or a spreadsheet's Sources tab.
+In a finished deliverable, including its References block, turn working tags into plain language without losing the gap. Adapt the phrasing to match the document's voice ("I," "we," or neutral wording such as "No public source was found") and combine adjacent gaps cleanly rather than repeating the same boilerplate phrase. Leave the tags alone in an Evidence Brief, a working draft, or a spreadsheet's Sources tab.
 
 - `not found after searching`: "We looked for a source for this and did not find one."
 - `access-limited`: "The source is behind a paywall or login, so we could not confirm this."
