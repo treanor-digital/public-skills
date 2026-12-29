@@ -24,6 +24,8 @@ research (default) answers a question and produces an Evidence Brief. It is a wo
 
 audit fact-checks an existing draft without rewriting it. Skip Steps 1 and 4, and use the audit format in [references/source-tiers-and-templates.md](./references/source-tiers-and-templates.md).
 
+compile turns a client's or user's finished analysis into a deliverable without silent edits. Inventory decision-relevant figures first, preserve numbers, precision, and ranking, log every correction with original value, corrected value, reason, and evidence, and list untraceable numbers explicitly.
+
 If it is not already clear, ask once up front what decision the research informs and which sources to include or avoid. When the skills run together, bundle all intake questions into one message. If nobody can answer, state your assumptions and continue.
 
 ## Step 1: Scope around the decision
@@ -54,27 +56,39 @@ A company's own page is Tier 1 for what it sets (prices, specs, policies) and Ti
 
 ## Step 3: Verify each claim
 
-- **Open it.** Search snippets and memory do not count. A live link proves only that the page exists, so record the exact passage or table that supports the sentence.
+- **Open it and keep a receipt.** Search snippets and memory do not count. A live link proves only that the page exists. Record a verbatim excerpt where the value appears, the locator, URL, date accessed, and where it is used.
 - **Trace it.** Follow a quoted statistic to the original study and record the date, sample, method, and sponsor. If the trail dies, drop the figure or label it.
+- **Trace calculated numbers and estimates.** Write the explicit inputs and formula so the figure can be recomputed, or output it as a live Excel formula in a companion `-sources.xlsx` workbook. Flag estimates with their assumptions and basis. Missing numbers are explicit `?` placeholders, never guesses.
+- **Corroborate headline numbers on high-stakes work.** For deep reports and executive decks, confirm each headline or executive summary number with a second independent publisher. Note any gap greater than 2%.
 - **Count origins, not links.** Four articles repeating one press release are one origin. Record `[4 URLs, 1 origin]`.
 - **Bind the number.** Population, wording, period, and unit travel with it. "72% of 412 of its own customers" is not "72% of buyers."
 - **Keep the certainty.** "May," "up to," "planned," and "associated with" stay as written. Label estimates, inferences, and proxies in the sentence that uses them.
-- **Check the date.** Note when prices, policies, and counts were checked, whether a study or rule has been superseded, and whether any deadline in the material has already passed.
+- **Check the date and recency.** Note when prices, policies, and counts were checked, whether a study or rule has been superseded, and whether any deadline in the material has already passed. Any source 4 or more years old needs an explicit reason why it still holds.
 - **Do not let new beat audited.** Show a newer `self-reported` figure beside the older audited one, with both dates.
+- **Grade entries in source logs and workbooks.**
+  - `A`: primary or strong source, re-checked, and corroborated by a second independent publisher. Single-vendor benchmarks intentionally cap at `B`.
+  - `B`: excerpt matches, single source (including single-vendor industry benchmarks) or not yet re-checked.
+  - `C`: weak or unverified, footnoted on the exhibit.
+  - `E`: explicit estimate, model assumption, or cross-model proxy (such as applying a subscription conversion rate to a one-time purchase; state the business-model difference plainly).
 
 ## Step 4: Hand off
 
 Use the Evidence Brief template in the reference file. Lead each finding with what it means for the decision. If the counter-evidence is strong enough to change the answer, change it.
+
+For a data-heavy deck or financial report, an optional companion `-sources.xlsx` workbook can travel with the brief: an Index, one sheet per exhibit, Calculations with live formulas, and Sources with receipts and grades.
 
 Number footnotes in order of first appearance and treat them as fixed IDs while the draft moves between skills. The last skill to run renumbers them once.
 
 ## Before delivering
 
 1. Does each citation point to a passage that supports the sentence, at the same level of certainty?
-2. Is every number bound to its population, period, and unit, and every vendor or `self-reported` figure labeled?
-3. Did you search for disproof, and are conflicts, sponsor bias, and limits stated plainly?
-4. Is every gap labeled with one of the four states?
-5. Is each problem or finding stated once?
+2. Did you re-open each URL and re-check the excerpt, marking each as `match`, `not found`, or `unreachable`?
+3. Is every number bound to its population, period, and unit, and every vendor or `self-reported` figure labeled?
+4. Did calculated figures recompute from their stated inputs and formula, and is every estimate or proxy labeled with its basis?
+5. Does every source 4 or more years old have an explicit reason why it still holds?
+6. Did you search for disproof, and are conflicts, sponsor bias, and limits stated plainly?
+7. Is every gap labeled with one of the four states?
+8. Is each problem or finding stated once?
 
 If the work will be published, or informs a legal, medical, financial, or hard-to-reverse decision, have a separate agent or person open the sources behind the key claims and report anything the passage does not support. Use one only if the tool supports it and the user has not ruled it out. Give them the brief and sources, not your reasoning. Otherwise recheck in a new pass and call it self-reviewed.
 
