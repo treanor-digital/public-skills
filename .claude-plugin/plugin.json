@@ -1,7 +1,7 @@
 {
   "name": "treanor-digital-skills",
   "displayName": "Treanor Digital Skills",
-  "description": "Four-skill stack for client-ready deliverables: grounded research, answer-first structure, human prose, and clean visuals.",
+  "description": "Skills for client-ready deliverables and Screaming Frog crawl reviews: grounded research, answer-first structure, human prose, clean visuals, and screaming-frog-review.",
   "author": {
     "name": "Treanor Digital",
     "url": "https://github.com/treanor-digital"
@@ -14,6 +14,7 @@
     "writing",
     "slides",
     "reports",
+    "seo",
     "skills"
   ]
 }
