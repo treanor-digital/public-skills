@@ -1,4 +1,4 @@
-# Screaming Frog review: example data
+# Pareto SEO review: example data
 
 Companion to [SKILL.md](../SKILL.md). This file is example data only. The site, URLs, and counts are fictional. They are not a live crawl.
 

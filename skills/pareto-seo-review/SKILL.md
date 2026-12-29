@@ -1,9 +1,9 @@
 ---
-name: screaming-frog-review
+name: pareto-seo-review
 description: Use when reviewing a Screaming Frog SEO Spider export (Issues report or Internal, Response Codes, Page Titles, H1, Canonicals, Directives, Hreflang tabs as .xlsx or .csv) to produce a short, Pareto-prioritized fix list instead of a long generic SEO checklist.
 ---
 
-# Screaming Frog review (Pareto)
+# Pareto SEO review
 
 Core rule: give very little advice. Find the 20 percent of fixes that will drive 80 percent of results, list at most 5, and leave the rest out. Generic AI audits read like an old SEO checklist: long, confidently ranked, often in the wrong order, and full of rabbit holes that burn hours without moving rankings. This skill exists to stop that.
 
