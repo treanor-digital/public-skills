@@ -71,14 +71,52 @@ class TextChecks(Base):
         self.assertEqual(self.run_check("a.md", "Hi\n\n```\n{{title}} [^9]\n```\n")[0], 0)
 
     def test_html(self):
-        page = ('<p>Up 4%<sup><a href="#ref-1">1</a></sup> [^2]</p><img src="c.png">'
-                '<img src="d.png" alt="">')
+        page = ('<section id="ref-list"><p>Up 4%<sup><a href="#ref-1">1</a></sup> [^2]</p>'
+                '<img src="c.png"><img src="d.png" alt=""></section>')
         code, out = self.run_check("a.html", page)
         self.assertEqual(code, 1)
         self.assertIn("footnote ref-1 has no reference entry", out)
+        self.assertNotIn("ref-list", out)
         self.assertIn("literal footnote syntax", out)
         self.assertIn("no alt text: c.png", out)
         self.assertNotIn("d.png", out)
+
+    def test_html_code_tags_and_svg(self):
+        draft = self.write("d.md", "Revenue rose 15%. Targets: 0, 25, 50.")
+        page = (
+            '<p>Revenue rose 15%. Status: <code>not checked</code> and access-limited.</p>'
+            '<svg id="rev-chart"><text>0</text><text>25</text><text>50</text></svg>'
+            '<svg aria-label="Accessible chart"><text>15</text></svg>'
+            '<svg aria-hidden="true"><rect width="10" height="10"/></svg>'
+            '<svg><title>Titled chart</title></svg>'
+        )
+        code, out = self.run_check("a.html", page, "--draft", draft)
+        self.assertEqual(code, 1)
+        self.assertIn("FAIL raw research tag", out)
+        self.assertIn("access-limited", out)
+        self.assertNotIn("possible research tag", out)
+        self.assertIn("no alt text: svg #rev-chart", out)
+        self.assertEqual(out.count("no alt text:"), 1)
+        self.assertNotIn("02550", out)
+        self.assertNotIn("here but not in the draft", out)
+
+    def test_multiline_quote_preserved(self):
+        draft = self.write(
+            "d.md",
+            'She said "we may close\nthe shop next month."\n\n'
+            '[^1]: Docs. Section "Guests" (billing note).\n'
+            '[^2]: Docs. Section "How billing works."\n',
+        )
+        code, out = self.run_check(
+            "a.md",
+            'She said "we will close next month."\n\n'
+            '1. Docs. Section "Guests" (billing note).\n'
+            '2. Docs. Section "How billing works."\n',
+            "--draft", draft,
+        )
+        self.assertEqual(code, 0)
+        self.assertIn("we may close the shop next month.", out)
+        self.assertNotIn("billing note", out)
 
     def test_draft_comparison(self):
         draft = self.write("d.md", 'Cost was $1,200 in 2025.[^7] She said "we may close the shop, soon."')
@@ -130,6 +168,39 @@ class OfficeChecks(Base):
         self.assertIn("no alt text: Plot", out)
         self.assertNotIn("Logo", out)
         self.assertNotIn("Line", out)
+
+    def test_pptx_decimal_baseline_and_charts(self):
+        draft = self.write("d.md", "Revenue grew 42% in 2025.")
+        parts = {
+            "ppt/slides/slide1.xml": (
+                f'<p:sld {P} {A}><a:p><a:r><a:t>Revenue grew in 2025.</a:t></a:r>'
+                '<a:r><a:rPr baseline="30.5%"/><a:t>1</a:t></a:r></a:p></p:sld>'
+            ),
+            "ppt/charts/chart1.xml": (
+                '<c:chartSpace xmlns:c="http://schemas.openxmlformats.org/drawingml/2006/chart" '
+                f'{A}><c:chart><c:title><c:tx><c:rich><a:p><a:r><a:t>TODO chart title</a:t></a:r></a:p>'
+                '</c:rich></c:tx></c:title><c:plotArea><c:barChart><c:ser><c:val><c:numRef>'
+                '<c:numCache><c:pt idx="0"><c:v>42</c:v></c:pt></c:numCache></c:numRef></c:val>'
+                '</c:ser></c:barChart></c:plotArea></c:chart></c:chartSpace>'
+            ),
+        }
+        code, out = self.run_check("a.pptx", parts, "--draft", draft)
+        self.assertEqual(code, 1)
+        self.assertIn("FAIL placeholder", out)
+        self.assertNotIn("in the draft but not here", out)
+        self.assertNotIn("here but not in the draft", out)
+
+    def test_docx_nested_textbox_not_duplicated(self):
+        body = (
+            f'<w:document {W}><w:body><w:p><w:r><w:t>Outer </w:t></w:r>'
+            '<w:r><w:pict><v:shape xmlns:v="urn:schemas-microsoft-com:vml"><v:textbox>'
+            '<w:txbxContent><w:p><w:r><w:t>TODO \u2014 inner</w:t></w:r></w:p></w:txbxContent>'
+            '</v:textbox></v:shape></w:pict></w:r></w:p></w:body></w:document>'
+        )
+        code, out = self.run_check("a.docx", {"word/document.xml": body})
+        self.assertEqual(code, 1)
+        self.assertEqual(out.count("FAIL placeholder"), 1)
+        self.assertIn("WARN 1 em dash(es)", out)
 
 
 if __name__ == "__main__":
