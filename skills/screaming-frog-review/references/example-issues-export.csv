@@ -1,0 +1,11 @@
+Address,Issue Name,Issue Type,Issue Priority,Indexability,Status Code,Title 1,H1-1
+https://example-plumbing.test/emergency-drain,Response Codes: Internal Client Error (4xx),Issue,High,Non-Indexable,404,Emergency Drain Cleaning | Example Plumbing,
+https://example-plumbing.test/water-heater-repair,Response Codes: Internal Client Error (4xx),Issue,High,Non-Indexable,404,Water Heater Repair | Example Plumbing,
+https://example-plumbing.test/sewer-backup,Directives: Noindex,Issue,High,Non-Indexable,200,Sewer Backup Help | Example Plumbing,Sewer Backup Help
+https://example-plumbing.test/,Page Titles: Duplicate,Issue,Medium,Indexable,200,Example Plumbing,Example Plumbing
+https://example-plumbing.test/services,Page Titles: Duplicate,Issue,Medium,Indexable,200,Example Plumbing,Our Services
+https://example-plumbing.test/drain-cleaning,H1: Missing,Issue,Medium,Indexable,200,Drain Cleaning in Springfield | Example Plumbing,
+https://example-plumbing.test/blog/frozen-pipes,Meta Description: Missing,Warning,Low,Indexable,200,How to Prevent Frozen Pipes,How to Prevent Frozen Pipes
+https://example-plumbing.test/about,Images: Missing Alt Text,Warning,Low,Indexable,200,About Example Plumbing,About Us
+https://example-plumbing.test/contact,Page Titles: Over 60 Characters,Warning,Low,Indexable,200,Contact Example Plumbing for Fast Local Service in Springfield and Nearby Towns Today,Contact
+https://example-plumbing.test/blog/water-saving-tips,Images: Missing Alt Text,Warning,Low,Indexable,200,Water Saving Tips,Water Saving Tips

@@ -8,6 +8,7 @@ This repository holds lightweight, practical `SKILL.md` files for AI coding and 
 - [`answer-first`](skills/answer-first/SKILL.md) structures reports, briefs, decks, proposals, emails, and spreadsheets so busy readers get the recommendation, logic, and ask up front, stated no more strongly than the evidence allows.
 - [`human-prose`](skills/human-prose/SKILL.md) edits or audits AI-drafted writing to remove AI tells and match the writer's voice from a sample, while keeping quotes, facts, and certainty unchanged.
 - [`clean-visuals`](skills/clean-visuals/SKILL.md) designs and audits slide decks, HTML, PDF, Word, and Google Docs reports, tables, and charts with clear hierarchy, restrained color, and honest chart rules. Delivery requires rendering and inspecting every page, a file validity check, and a mechanical check script (Python 3, no dependencies). It also supports an optional `brand-guidelines.md` file (starter template at [`skills/clean-visuals/references/brand-guidelines-template.md`](skills/clean-visuals/references/brand-guidelines-template.md)) and optional base templates (`.pptx`, `.docx`, `.html`, or `.pdf` references) to lock in brand colors, fonts, logos, and layouts. Spreadsheet workbook mechanics stay with dedicated spreadsheet tooling.
+- [`screaming-frog-review`](skills/screaming-frog-review/SKILL.md) reviews a Screaming Frog SEO Spider export and returns a short, Pareto-prioritized fix list of at most 5 items, with counts and example URLs taken from the crawl. A labeled sample export and expected review are in [`skills/screaming-frog-review/references/example-review.md`](skills/screaming-frog-review/references/example-review.md).
 
 ## Using them together
 
@@ -15,7 +16,7 @@ The four skills form one pipeline for client-ready deliverables: `grounded-resea
 
 For high-stakes work, the skills also ask for a fresh-eyes review by a separate agent or person, and say so when only a self-review was possible.
 
-Each skill also works on its own. If a linked skill is not installed, the agent continues and says which pass it skipped.
+Each skill also works on its own. If a linked skill is not installed, the agent continues and says which pass it skipped. `screaming-frog-review` is a separate crawl-review skill and is not part of that four-skill pipeline.
 
 ## Install
 
@@ -99,6 +100,13 @@ curl -fsSL -o .claude/skills/clean-visuals/references/charts-and-layouts.md http
 curl -fsSL -o .claude/skills/clean-visuals/references/brand-guidelines-template.md https://raw.githubusercontent.com/treanor-digital/skills/main/skills/clean-visuals/references/brand-guidelines-template.md
 curl -fsSL -o .claude/skills/clean-visuals/references/qa-and-file-handoff.md https://raw.githubusercontent.com/treanor-digital/skills/main/skills/clean-visuals/references/qa-and-file-handoff.md
 curl -fsSL -o .claude/skills/clean-visuals/scripts/check_deliverable.py https://raw.githubusercontent.com/treanor-digital/skills/main/skills/clean-visuals/scripts/check_deliverable.py
+```
+
+```bash
+mkdir -p .claude/skills/screaming-frog-review/references
+curl -fsSL -o .claude/skills/screaming-frog-review/SKILL.md https://raw.githubusercontent.com/treanor-digital/skills/main/skills/screaming-frog-review/SKILL.md
+curl -fsSL -o .claude/skills/screaming-frog-review/references/example-review.md https://raw.githubusercontent.com/treanor-digital/skills/main/skills/screaming-frog-review/references/example-review.md
+curl -fsSL -o .claude/skills/screaming-frog-review/references/example-issues-export.csv https://raw.githubusercontent.com/treanor-digital/skills/main/skills/screaming-frog-review/references/example-issues-export.csv
 ```
 
 Claude Code reads skills from `.claude/skills/`, Cursor reads them from `.cursor/skills/`, and Codex reads them from `.agents/skills/` (some older versions use `.codex/skills/`). To use a skill in a tool that has no skills folder, paste the contents of its `SKILL.md` into your project rules.
