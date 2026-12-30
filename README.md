@@ -23,7 +23,7 @@ Each skill also works on its own. If a linked skill is not installed, the agent 
 ### Quick install (recommended)
 
 ```bash
-npx skills add treanor-digital/skills
+npx skills add treanor-digital/public-skills
 ```
 
 This command is interactive. It detects your agent and lets you pick skills.
@@ -31,13 +31,13 @@ This command is interactive. It detects your agent and lets you pick skills.
 Install every skill globally:
 
 ```bash
-npx skills add treanor-digital/skills --skill '*' -g
+npx skills add treanor-digital/public-skills --skill '*' -g
 ```
 
 Install one skill:
 
 ```bash
-npx skills add treanor-digital/skills --skill clean-visuals
+npx skills add treanor-digital/public-skills --skill clean-visuals
 ```
 
 Update installed skills:
@@ -51,13 +51,13 @@ npx skills update
 Add this repository as a marketplace, then install the plugin pack:
 
 ```text
-/plugin marketplace add treanor-digital/skills
+/plugin marketplace add treanor-digital/public-skills
 /plugin install treanor-digital-skills@treanor-digital
 ```
 
 ### Cursor UI import
 
-In Cursor, open **Settings > Rules > Add Rule > Remote Rule (GitHub)** and enter `https://github.com/treanor-digital/skills`.
+In Cursor, open **Settings > Rules > Add Rule > Remote Rule (GitHub)** and enter `https://github.com/treanor-digital/public-skills`.
 
 ### Manual install (fallback)
 
@@ -67,7 +67,7 @@ In Cursor, open **Settings > Rules > Add Rule > Remote Rule (GitHub)** and enter
 Clone the repository, then copy a skill folder into your agent's skills directory:
 
 ```bash
-git clone https://github.com/treanor-digital/skills.git treanor-digital-skills
+git clone https://github.com/treanor-digital/public-skills.git treanor-digital-skills
 mkdir -p .claude/skills
 cp -R treanor-digital-skills/skills/human-prose .claude/skills/human-prose
 ```
@@ -76,37 +76,37 @@ Or download a single `SKILL.md` file:
 
 ```bash
 mkdir -p .claude/skills/human-prose
-curl -fsSL -o .claude/skills/human-prose/SKILL.md https://raw.githubusercontent.com/treanor-digital/skills/main/skills/human-prose/SKILL.md
+curl -fsSL -o .claude/skills/human-prose/SKILL.md https://raw.githubusercontent.com/treanor-digital/public-skills/main/skills/human-prose/SKILL.md
 ```
 
 For a skill with a reference or script folder, copy the whole folder:
 
 ```bash
 mkdir -p .claude/skills/grounded-research/references
-curl -fsSL -o .claude/skills/grounded-research/SKILL.md https://raw.githubusercontent.com/treanor-digital/skills/main/skills/grounded-research/SKILL.md
-curl -fsSL -o .claude/skills/grounded-research/references/source-tiers-and-templates.md https://raw.githubusercontent.com/treanor-digital/skills/main/skills/grounded-research/references/source-tiers-and-templates.md
+curl -fsSL -o .claude/skills/grounded-research/SKILL.md https://raw.githubusercontent.com/treanor-digital/public-skills/main/skills/grounded-research/SKILL.md
+curl -fsSL -o .claude/skills/grounded-research/references/source-tiers-and-templates.md https://raw.githubusercontent.com/treanor-digital/public-skills/main/skills/grounded-research/references/source-tiers-and-templates.md
 ```
 
 ```bash
 mkdir -p .claude/skills/answer-first/references
-curl -fsSL -o .claude/skills/answer-first/SKILL.md https://raw.githubusercontent.com/treanor-digital/skills/main/skills/answer-first/SKILL.md
-curl -fsSL -o .claude/skills/answer-first/references/formats-and-examples.md https://raw.githubusercontent.com/treanor-digital/skills/main/skills/answer-first/references/formats-and-examples.md
+curl -fsSL -o .claude/skills/answer-first/SKILL.md https://raw.githubusercontent.com/treanor-digital/public-skills/main/skills/answer-first/SKILL.md
+curl -fsSL -o .claude/skills/answer-first/references/formats-and-examples.md https://raw.githubusercontent.com/treanor-digital/public-skills/main/skills/answer-first/references/formats-and-examples.md
 ```
 
 ```bash
 mkdir -p .claude/skills/clean-visuals/references .claude/skills/clean-visuals/scripts
-curl -fsSL -o .claude/skills/clean-visuals/SKILL.md https://raw.githubusercontent.com/treanor-digital/skills/main/skills/clean-visuals/SKILL.md
-curl -fsSL -o .claude/skills/clean-visuals/references/charts-and-layouts.md https://raw.githubusercontent.com/treanor-digital/skills/main/skills/clean-visuals/references/charts-and-layouts.md
-curl -fsSL -o .claude/skills/clean-visuals/references/brand-guidelines-template.md https://raw.githubusercontent.com/treanor-digital/skills/main/skills/clean-visuals/references/brand-guidelines-template.md
-curl -fsSL -o .claude/skills/clean-visuals/references/qa-and-file-handoff.md https://raw.githubusercontent.com/treanor-digital/skills/main/skills/clean-visuals/references/qa-and-file-handoff.md
-curl -fsSL -o .claude/skills/clean-visuals/scripts/check_deliverable.py https://raw.githubusercontent.com/treanor-digital/skills/main/skills/clean-visuals/scripts/check_deliverable.py
+curl -fsSL -o .claude/skills/clean-visuals/SKILL.md https://raw.githubusercontent.com/treanor-digital/public-skills/main/skills/clean-visuals/SKILL.md
+curl -fsSL -o .claude/skills/clean-visuals/references/charts-and-layouts.md https://raw.githubusercontent.com/treanor-digital/public-skills/main/skills/clean-visuals/references/charts-and-layouts.md
+curl -fsSL -o .claude/skills/clean-visuals/references/brand-guidelines-template.md https://raw.githubusercontent.com/treanor-digital/public-skills/main/skills/clean-visuals/references/brand-guidelines-template.md
+curl -fsSL -o .claude/skills/clean-visuals/references/qa-and-file-handoff.md https://raw.githubusercontent.com/treanor-digital/public-skills/main/skills/clean-visuals/references/qa-and-file-handoff.md
+curl -fsSL -o .claude/skills/clean-visuals/scripts/check_deliverable.py https://raw.githubusercontent.com/treanor-digital/public-skills/main/skills/clean-visuals/scripts/check_deliverable.py
 ```
 
 ```bash
 mkdir -p .claude/skills/pareto-seo-review/references
-curl -fsSL -o .claude/skills/pareto-seo-review/SKILL.md https://raw.githubusercontent.com/treanor-digital/skills/main/skills/pareto-seo-review/SKILL.md
-curl -fsSL -o .claude/skills/pareto-seo-review/references/example-review.md https://raw.githubusercontent.com/treanor-digital/skills/main/skills/pareto-seo-review/references/example-review.md
-curl -fsSL -o .claude/skills/pareto-seo-review/references/example-issues-export.csv https://raw.githubusercontent.com/treanor-digital/skills/main/skills/pareto-seo-review/references/example-issues-export.csv
+curl -fsSL -o .claude/skills/pareto-seo-review/SKILL.md https://raw.githubusercontent.com/treanor-digital/public-skills/main/skills/pareto-seo-review/SKILL.md
+curl -fsSL -o .claude/skills/pareto-seo-review/references/example-review.md https://raw.githubusercontent.com/treanor-digital/public-skills/main/skills/pareto-seo-review/references/example-review.md
+curl -fsSL -o .claude/skills/pareto-seo-review/references/example-issues-export.csv https://raw.githubusercontent.com/treanor-digital/public-skills/main/skills/pareto-seo-review/references/example-issues-export.csv
 ```
 
 Claude Code reads skills from `.claude/skills/`, Cursor reads them from `.cursor/skills/`, and Codex reads them from `.agents/skills/` (some older versions use `.codex/skills/`). To use a skill in a tool that has no skills folder, paste the contents of its `SKILL.md` into your project rules.
