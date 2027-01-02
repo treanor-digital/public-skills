@@ -24,7 +24,7 @@ research (default) answers a question and produces an Evidence Brief. It is a wo
 
 audit fact-checks an existing draft without rewriting it. Skip Steps 1 and 4, and use the audit format in [references/source-tiers-and-templates.md](./references/source-tiers-and-templates.md).
 
-compile turns a client's or user's finished analysis into a deliverable without silent edits. Inventory decision-relevant figures first, preserve numbers, precision, and ranking, log every correction with original value, corrected value, reason, and evidence, and list untraceable numbers explicitly.
+compile turns a client's or user's finished analysis into a deliverable without silent edits. Inventory every decision-relevant figure first, preserve numbers, precision, and ranking, never fix a source silently (log every correction with original value, corrected value, reason, and evidence), and list untraceable numbers explicitly. An acknowledged number without a source stays marked unverified.
 
 If it is not already clear, ask once up front what decision the research informs and which sources to include or avoid. When the skills run together, bundle all intake questions into one message. If nobody can answer, state your assumptions and continue.
 
@@ -58,7 +58,7 @@ A company's own page is Tier 1 for what it sets (prices, specs, policies) and Ti
 
 ## Step 3: Verify each claim
 
-- **Open it and keep a receipt.** Search snippets and memory do not count. A live link proves only that the page exists. Record a verbatim excerpt where the value appears, the locator, URL, date accessed, and where it is used.
+- **Open it and keep a receipt.** Search snippets and memory do not count. A live link proves only that the page exists. Record for every key number its verbatim excerpt (the value must appear in the excerpt), locator, URL, date accessed, and where it is used.
 - **Trace it.** Follow a quoted statistic to the original study and record the date, sample, method, and sponsor. If the trail dies, drop the figure or label it.
 - **Trace calculated numbers and estimates.** Write the explicit inputs and formula so the figure can be recomputed, or output it as a live Excel formula in a companion `-sources.xlsx` workbook. Flag estimates with their assumptions and basis. Missing numbers are explicit `?` placeholders, never guesses.
 - **Corroborate headline numbers on high-stakes work.** For deep reports and executive decks, confirm each headline or executive summary number with a second independent publisher. Note any gap greater than 2%.
