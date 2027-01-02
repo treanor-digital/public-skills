@@ -56,7 +56,18 @@ Would be disproved by: [result], [searched, and what was found]
 - [counter-evidence search and result, conflicting figures, sponsor bias, sample limits]
 
 ## Unverified gaps
+
+When the work is waiting on client access or data, use this table. It is the same request `answer-first` sends to the client.
+
+| Question to test | Exhibit that would answer it | Missing data | Where it lives | State |
+| --- | --- | --- | --- | --- |
+| [question] | [chart or table] | [file, fields, date range] | [GA4 export, Search Console, CRM, or other home] | `access-limited` / `not found after searching` / `not checked` |
+
+Otherwise list each gap as:
+
 - [claim]: [state]. [what would settle it]
+
+Once the missing data arrives, fill the exhibits and rewrite any action title the data disproves.
 
 ## References
 [^1]: [Publisher]. [Title]. [period]. [URL]. Checked [YYYY-MM-DD]. [Section, table, or page].
@@ -68,6 +79,7 @@ One claim per row. Quote the supporting passage for any claim the conclusion dep
 
 - Markdown: `[^1]`. HTML: `<sup><a href="#ref-1">1</a></sup>` linked to `id="ref-1"`, because browsers print `[^1]` as literal text. PowerPoint, Word, and PDF: real superscripts or endnotes.
 - Spreadsheet: a Sources tab with title, tier, origins, date pulled, locator, URL, and gaps.
+- Data-heavy client audit or monthly analytics report: a companion `-sources.xlsx` workbook is the default. Record each number once on a master list and reuse that row on every exhibit that shows it. Sheets: Index (exhibit, title, numbers sourced, numbers still missing), one sheet per exhibit, Calculations (inputs, formula, live Excel formula), and Sources (receipts, grades, excerpts, locators, URLs, dates). Kevin reviews the workbook before it goes to a client, because excerpts can include client data.
 - Chart and table source line: `Source: [Publisher], [Title], [period].` Add `Checked [YYYY-MM-DD]` for outside sources that can change, not for the client's own records. Vendor labels go after it.
 - Remove `utm_` tracking parameters and dead links.
 
@@ -113,5 +125,19 @@ Rules:
 - No source found means unsupported, not false. Do not guess at how an error happened.
 - Note facts that will go stale before publication.
 - The cover note names every problem at least briefly, so someone who reads only the note misses nothing serious.
+
+## 7. Source list check
+
+Save the research source list as CSV or JSON with `id`, `url`, and `excerpt` (optional `locator`). Then run:
+
+```bash
+python3 scripts/check_sources.py sources.csv
+```
+
+The script reopens each web source (HTML, PDF, CSV, or XLSX) and reports `match`, `not found`, or `unreachable`. It folds case and spacing so a line break does not hide a match. PDF rows need `pypdf` or PyMuPDF; if neither is installed, those rows are `unreachable` and the rest of the list still runs.
+
+A `match` means the saved excerpt is still on the page. It does not mean the passage supports the claim, the figure is current, or the source is the right tier. Open any `not found` page and re-quote, correct the value, or replace the source. If the network is blocked, open the pages yourself and mark the result by hand.
+
+The gap table, the sources workbook as the default for data-heavy work, and the idea of reopening each source to look for the saved excerpt were adapted, in our own words, from [brianlee0113/hire-your-mck](https://github.com/brianlee0113/hire-your-mck) v1.5.0 (MIT, copyright 2026 Brian Lee). This skill's script is original code written for that check.
 
 Maintained by [Treanor Digital](https://www.treanordigital.com).

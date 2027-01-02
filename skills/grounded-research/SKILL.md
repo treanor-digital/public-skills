@@ -36,6 +36,8 @@ If it is not already clear, ask once up front what decision the research informs
 
 Skip background that would not change the decision.
 
+When an SEO or analytics audit is waiting on client access or data, list each gap with the same columns as the client data request: the question to test, the exhibit that would answer it, the missing data, and where it lives (for example a GA4 export with date range, Search Console queries, or CRM lead counts). Once the data arrives, rewrite any action title the data disproves.
+
 ## Step 2: Search and grade
 
 - Go to primary hosts first: filings, official docs, live pricing pages, datasets, original studies.
@@ -75,14 +77,22 @@ A company's own page is Tier 1 for what it sets (prices, specs, policies) and Ti
 
 Use the Evidence Brief template in the reference file. Lead each finding with what it means for the decision. If the counter-evidence is strong enough to change the answer, change it.
 
-For a data-heavy deck or financial report, an optional companion `-sources.xlsx` workbook can travel with the brief: an Index, one sheet per exhibit, Calculations with live formulas, and Sources with receipts and grades.
+For a data-heavy client audit or a monthly analytics report, a companion `-sources.xlsx` workbook is the default. Build it from one list where each number is recorded once and reused everywhere: an Index, one sheet per exhibit, Calculations with live formulas, and Sources with receipts and grades. The layout is in [references/source-tiers-and-templates.md](./references/source-tiers-and-templates.md). Kevin reviews the workbook before it goes to a client, because it can contain client data excerpts.
+
+An optional check reopens each web source and reports whether the saved excerpt is still there:
+
+```bash
+python3 scripts/check_sources.py sources.csv
+```
+
+It reads HTML, PDF, and CSV or XLSX. PDF reading needs `pypdf` or PyMuPDF; without them, PDF rows are marked `unreachable`. The check only confirms that the saved text is present. It does not confirm that the passage supports the claim.
 
 Number footnotes in order of first appearance and treat them as fixed IDs while the draft moves between skills. The last skill to run renumbers them once.
 
 ## Before delivering
 
 1. Does each citation point to a passage that supports the sentence, at the same level of certainty?
-2. Did you re-open each URL and re-check the excerpt, marking each as `match`, `not found`, or `unreachable`?
+2. Did you re-open each URL and re-check the excerpt, marking each as `match`, `not found`, or `unreachable`? The optional `scripts/check_sources.py` run does the text check; still judge whether the passage supports the claim.
 3. Is every number bound to its population, period, and unit, and every vendor or `self-reported` figure labeled?
 4. Did calculated figures recompute from their stated inputs and formula, and is every estimate or proxy labeled with its basis?
 5. Does every source 4 or more years old have an explicit reason why it still holds?
