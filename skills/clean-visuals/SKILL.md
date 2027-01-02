@@ -70,6 +70,7 @@ Skip gradients, stock icons, 3D effects, drop shadows, title underlines, and cen
 - Bars and areas start at zero. A line chart can use a shorter axis if it is clearly labeled. Avoid dual y-axes.
 - Label values and series directly when they fit. Use a legend when direct labels would clutter.
 - Mark events on the chart when they explain the change, and mark missing or uncounted data on the chart itself.
+- Any traffic, lead, or revenue chart that runs past actual data marks the actual-to-forecast boundary with a dashed vertical line, draws forecasts dashed or lighter, and starts low, base, and high scenarios from the same solid history line.
 - Every exhibit has units, a timeframe, and a source line: `Source: [Publisher], [Title], [period].` Add `Checked [YYYY-MM-DD]` only for outside sources that can change, not for the client's own records. Keep it to one line on a slide, and put the method in the notes or an appendix. Never estimate a missing value.
 - A headline number needs its unit, label, timeframe, and comparison. If there is no real benchmark, write `Benchmark: not provided` on one line.
 - Tables: text left, numbers right with aligned decimals, light row lines, bold only for headers and totals.
@@ -84,7 +85,7 @@ Before you pick a table, try a visual swap:
 
 Color: neutral page, dark text, and one main accent. Add a second accent when it carries meaning, such as answered against unanswered, or good against bad. Text needs 4.5:1 contrast, and large text and graphics need 3:1. Never rely on color alone.
 
-The chart picker, type sizes, tested palette, and print CSS are in [references/charts-and-layouts.md](./references/charts-and-layouts.md).
+The chart picker, forecast rules, exhibit catalog, type sizes, tested palette, and print CSS are in [references/charts-and-layouts.md](./references/charts-and-layouts.md).
 
 ## Step 4: Render, look, fix
 

@@ -18,6 +18,28 @@ Companion to [SKILL.md](../SKILL.md).
 
 If the message is one or two numbers, use a headline number instead of a chart. To compare two units, stack two charts on one x-axis, or index both to 100.
 
+## 1b. Forecasts
+
+Any traffic, lead, or revenue chart that runs past actual data:
+
+- Mark the last actual period and the first forecast period with a dashed vertical line.
+- Draw forecast bars lighter, with a dashed edge. Draw forecast lines dashed.
+- For low, base, and high scenarios, use the same solid history line, then fan the three cases out from the last actual point.
+- A target or capacity limit is a thin solid line across the chart, labeled with its value.
+
+Label the forecast periods so a reader can see they are not actuals.
+
+## 1c. Exhibit catalog for common audit findings
+
+| Finding | Exhibit |
+| --- | --- |
+| How the client compares with named competitors on several measures | Heatmap of competitors by measure, with a median reference row first and unshaded |
+| What the current site does versus the planned site | Current-versus-future comparison: two columns, one row per page, template, or feature |
+| What customers said, and how widely | Review quotes with the source and the sample size beside them |
+| One measure in two states (before and after, this month and last, us and a peer) | Dumbbell chart |
+
+Use a table when the reader needs to look up words, such as owners, gates, or access still missing.
+
 ## 2. Sizes
 
 | | Live deck | Reading deck | Report (HTML, PDF, Word) |
@@ -73,5 +95,7 @@ Drop `@bottom-right` on one- or two-page reports where page numbers are unnecess
 
 - `break-inside: avoid` cannot save a block taller than the page.
 - Put final totals in the last `tbody` row, because `tfoot` repeats on every page.
+
+Forecast marking and the short exhibit catalog were adapted, in our own words, from [brianlee0113/hire-your-mck](https://github.com/brianlee0113/hire-your-mck) v1.5.0 (MIT, copyright 2026 Brian Lee).
 
 Maintained by [Treanor Digital](https://www.treanordigital.com).

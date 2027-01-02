@@ -16,6 +16,16 @@ Companion to [SKILL.md](../SKILL.md). Use the section that matches the deliverab
 5. Hard questions: two or three, answered briefly.
 6. Sources, limitations, and gaps in plain language. Raw data and logs go in an appendix.
 
+When the audit is waiting on client access or data, send the ghost outline as the data request. One row per question:
+
+| Question to test | Exhibit that would answer it | Missing data | Where it lives |
+| --- | --- | --- | --- |
+| Did organic sessions fall after the March redesign? | Line chart of organic sessions, January to June | Sessions by default channel, 2026-01-01 to 2026-06-30 | GA4 export, Traffic acquisition |
+| Which queries lost clicks? | Table of queries with click change | Queries with clicks and impressions for the same dates | Search Console Performance export |
+| Did form leads drop with the traffic? | Monthly CRM leads beside sessions | Lead counts by month | CRM export |
+
+Leave values as `?` until the files arrive. After they arrive, fill the exhibits and rewrite any action title the data disproves.
+
 Before:
 > Over the past week we crawled 142 pages, checked robots.txt, ran Lighthouse, reviewed schema markup, and tested 20 queries. We found that GPTBot is blocked in robots.txt, only the homepage has Organization schema, and several service pages are under 300 words.
 
@@ -98,5 +108,7 @@ With several workstreams, repeat this order for each.
 - Could one fact sit under two headings? The groups overlap, so redraw the line.
 - What would a skeptic raise that is missing? Add it, or state the scope.
 - Are all items in a list the same kind of thing? If not, split the list.
+
+The ghost-outline data request was adapted, in our own words, from [brianlee0113/hire-your-mck](https://github.com/brianlee0113/hire-your-mck) v1.5.0 (MIT, copyright 2026 Brian Lee).
 
 Maintained by [Treanor Digital](https://www.treanordigital.com).

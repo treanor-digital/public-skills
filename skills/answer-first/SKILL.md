@@ -30,6 +30,8 @@ Write the outline in plain text first. If there is an Evidence Brief, build from
 
 Read only the governing thought and the points. If they do not make the whole case, fix the logic before writing paragraphs. Do not pad to three points. For decks and major briefs, confirm the storyline (executive summary plus planned headings or slide titles) with the user before building full bodies when working interactively; in an autonomous or one-shot run, include the outline at the top of your handoff.
 
+When an SEO or analytics audit is waiting on client access or data, keep the outline as a ghost. List each question to test, the exhibit that would answer it, and the missing data with where it lives. That table is the data request sent to the client. Once the data arrives, rewrite any action title the data disproves. The table shape and an example are in [references/formats-and-examples.md](./references/formats-and-examples.md).
+
 Turn each finding into what it means and then what to do. "14 pages lack schema" is data. "AI search cannot tell which services you offer" is the point. "Add service schema to those pages first" is the action.
 
 Optional issue-tree mode (for major strategic decisions): write an outcome-focused, measurable, time-bound problem statement naming the decision maker, success criteria, deadline, and what is out of scope. Draft 2 to 3 mutually exclusive hypothesis branches, score the leaves on impact and whether the decision maker can actually move them, run knock-out analyses first, and list cut branches briefly under "What we did not pursue." Let the evidence rewrite any refuted title.
